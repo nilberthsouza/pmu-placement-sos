@@ -62,7 +62,7 @@ switch(EscolhaMenu)
     case 8
         MatObserv1 = load('casoPeruvianP.m');
     case 9
-        MatObserv1 = load('casoColombianp.m');
+        MatObserv1 = load('casoColombianP.m');
 
 
 end

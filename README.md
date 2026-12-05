@@ -1,16 +1,29 @@
-# Projeto: Alocação Ótima de Medidores PMU com SOS
+# Alocação Ótima de PMUs com Symbiotic Organisms Search (SOS)
 
-Este projeto utiliza a meta-heurística **Symbiotic Organisms Search (SOS)** para realizar a alocação ótima de medidores PMU em sistemas elétricos de potência,
+Onde instalar medidores fasoriais (PMUs) para observar a rede elétrica com o menor número de equipamentos, incluindo a análise de perda de uma PMU (*single PMU outage*).
+
+*Optimal PMU placement in power systems using the Symbiotic Organisms Search metaheuristic (MATLAB).*
 
 ## Requisitos
+MATLAB 2023b (versão usada no desenvolvimento).
 
-- MATLAB **2023b** (versão utilizada no desenvolvimento e testes)
-- Estatísticas e ferramentas básicas de otimização
-- Arquivos de caso teste compatíveis (IEEE 14, 30, 33, 57 barras, etc.)
-
-## Execução
-
-O script principal para executar o algoritmo é:
-
+## Como executar
 ```matlab
-principal_sos_only.m
+principal_sos_only
+```
+O script pergunta qual sistema simular: IEEE 14, 30, 33, 57, 69, 118 ou 300 barras, além dos sistemas peruano e colombiano.
+
+## Arquivos
+| Arquivos | Conteúdo |
+|---|---|
+| `principal_sos_only.m` | Algoritmo principal |
+| `caso*.m` (sem `P`) | Dados dos sistemas de teste |
+| `caso*P.m` | Matrizes de observabilidade |
+| `converte_banco_de_dados.m` | Gera a matriz de observabilidade de um caso. Ajuste a variável `caso` |
+
+## Formato das matrizes de observabilidade
+A primeira coluna é de zeros, para controle interno. Para obter a matriz quadrada:
+```matlab
+M = load('casoieee14P.m');
+M = M(:, 2:end);
+```
